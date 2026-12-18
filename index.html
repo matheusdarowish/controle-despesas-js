@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Despesas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Controle de Despesas</h1>
+
+    <section class="resumo">
+      <div class="card">
+        <span>Saldo Atual</span>
+        <strong id="saldo-brl">R$ 0,00</strong>
+        <small id="saldo-usd">Carregando cotação...</small>
+      </div>
+      <div class="card entrada">
+        <span>Entradas</span>
+        <strong id="total-entradas">R$ 0,00</strong>
+      </div>
+      <div class="card saida">
+        <span>Saídas</span>
+        <strong id="total-saidas">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <form id="form-transacao" class="formulario">
+      <input type="text" id="descricao" placeholder="Descrição (ex: Mercado, Bolsa estágio)" required>
+      <input type="number" id="valor" placeholder="Valor (R$)" step="0.01" min="0.01" required>
+
+      <select id="tipo">
+        <option value="saida">Saída</option>
+        <option value="entrada">Entrada</option>
+      </select>
+
+      <select id="categoria">
+        <option value="Alimentação">Alimentação</option>
+        <option value="Transporte">Transporte</option>
+        <option value="Lazer">Lazer</option>
+        <option value="Estudos">Estudos</option>
+        <option value="Renda">Renda</option>
+        <option value="Outros">Outros</option>
+      </select>
+
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <section class="historico">
+      <div class="topo-historico">
+        <h2>Histórico</h2>
+        <select id="filtro-categoria">
+          <option value="Todas">Todas as categorias</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Estudos">Estudos</option>
+          <option value="Renda">Renda</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+      <ul id="lista-transacoes"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
